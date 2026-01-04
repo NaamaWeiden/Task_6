@@ -14,5 +14,45 @@ namespace Calculator.Tests
 
             Assert.Equal(3, result);
         }
+        
+        [Fact]
+        public void Calculate_MultiplicationOfTwoNumbers_ReturnsCorrectResult()
+        {
+        // Arrange
+        var calculator = new Calculator();
+
+        // Act
+        var result = calculator.Calculate("2*3");
+
+        // Assert
+        Assert.Equal(6, result);
+        }
+
+        [Fact]
+        public void Calculate_SubtractionOfTwoNumbers_ReturnsCorrectResult()
+        {
+            // Arrange
+            var calculator = new Calculator();
+
+            // Act
+            var result = calculator.Calculate("5-3");
+
+            // Assert
+            Assert.Equal(2, result);
+        }
+
+        [Fact]
+        public void Calculate_DivisionOfTwoNumbers_ReturnsCorrectResult()
+        {
+            // Arrange
+            var calculator = new Calculator();
+
+            // Act
+            var result = calculator.Calculate("10/2");
+
+            // Assert
+            Assert.Equal(5, result);
+        }
     }
 }
+
