@@ -53,6 +53,15 @@ namespace Calculator.Tests
             // Assert
             Assert.Equal(5, result);
         }
+
+        [Fact]
+        public void Calculate_AdditionWithSpaces_ReturnsCorrectResult()
+        {
+            var calculator = new Calculator();
+            var result = calculator.Calculate(" 1 + 2 ");
+            Assert.Equal(3, result);
+        }
+
     }
 }
 
