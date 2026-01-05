@@ -69,6 +69,15 @@ namespace Calculator.Tests
             Assert.Throws<DivideByZeroException>(() => calculator.Calculate("8/0"));
         }
 
+        [Fact]
+        public void Calculate_OrderOfOperations_ReturnsCorrectResult()
+        {
+            var calculator = new Calculator();
+            var result = calculator.Calculate("1+2*6");
+            Assert.Equal(13, result);
+        }
+
+
 
     }
 }
