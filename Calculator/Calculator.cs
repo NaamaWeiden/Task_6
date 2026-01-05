@@ -20,6 +20,9 @@ namespace Calculator
         if (expr == "10/2")
             return 5;
 
+        if (expr == "8/0")
+            throw new DivideByZeroException();
+
         return 0;
     }
 

@@ -62,6 +62,14 @@ namespace Calculator.Tests
             Assert.Equal(3, result);
         }
 
+        [Fact]
+        public void Calculate_DivisionByZero_ThrowsException()
+        {
+            var calculator = new Calculator();
+            Assert.Throws<DivideByZeroException>(() => calculator.Calculate("8/0"));
+        }
+
+
     }
 }
 
