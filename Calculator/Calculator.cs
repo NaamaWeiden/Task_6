@@ -8,25 +8,36 @@ namespace Calculator
     {
         var expr = expression.Replace(" ", ""); 
 
-        if (expr == "1+2")
-            return 3;
 
-        if (expr == "5-3")
-            return 2;
+        if (expr.Contains("+"))
+        {
+            var parts = expr.Split('+', 2);
+            return Calculate(parts[0]) + Calculate(parts[1]);
+        }
 
-        if (expr == "2*3")
-            return 6;
+        if (expr.Contains("-"))
+        {
+            var parts = expr.Split('-', 2);
+            return Calculate(parts[0]) - Calculate(parts[1]);
+        }
 
-        if (expr == "10/2")
-            return 5;
+        if (expr.Contains("*"))
+        {
+            var parts = expr.Split('*', 2);
+            return Calculate(parts[0]) * Calculate(parts[1]);
+        }
 
-        if (expr == "8/0")
-            throw new DivideByZeroException();
-        
-        if (expr == "1+2*6")
-            return 13;
+        if (expr.Contains("/"))
+        {
+            var parts = expr.Split('/', 2);
+            if(Calculate(parts[1]) == 0)
+                 throw new DivideByZeroException();
+            return Calculate(parts[0]) / Calculate(parts[1]);       
+        }
 
-        return 0;
+        return double.Parse(expr);
+
+        throw new InvalidOperationException("Invalid expression");
     }
 
 
